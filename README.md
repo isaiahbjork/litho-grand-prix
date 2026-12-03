@@ -14,12 +14,15 @@ Scrape a wall first and half of it spills. Twelve cars start under five red lamp
 them within a couple of seconds for the whole race, and the last crossing of the line is timed to the
 thousandth.
 
-Twelve circuits, each shaped like a thing you can name from the map (a crescent, a keyhole, a fish, a boot,
-a kettle), on seven surfaces from tarmac and brick to pier boards, packed sand and gravel, each with its own
-grip, and every one raced both ways: 24 layouts in three four-round cups. Rain takes a slice off every
-surface's grip and prints the poster over a grey wash; a sun shower brings it in on lap 2, under the sun, and
-every driver re-plans where to brake. Twenty feats are checked when the flag falls. Twelve cars in four classes, from the needle-nosed record car that hates corners to the baker's van
-that shrugs off a scrape, each told apart by its silhouette.
+Twenty circuits, each shaped like a thing you can name from the map (a crescent, a keyhole, a fish, a boot,
+a kettle, a bell, a starfish, a hex nut), 123 named corners, on nine surfaces from tarmac and brick to pier
+boards, red clay, chalk and gravel, each with its own grip. Every circuit is raced both ways: 40 layouts in
+five four-round cups, each layout with bronze, silver and gold lap medals (120 in all) set against the
+fastest lap the car could turn there. Eight weathers: dry, drizzle, rain and downpour take more grip each;
+a sun shower brings rain in on lap 2 and every driver re-plans where to brake; a heatwave wears tyres twice
+as fast; a crosswind pushes the light cars wide; a cold morning holds grip back until the tyres warm.
+Twelve cars in four classes, from the needle-nosed record car that hates corners to the baker's van that
+shrugs off a scrape, each told apart by its silhouette. Twenty feats are checked when the flag falls.
 
 ## Drive
 

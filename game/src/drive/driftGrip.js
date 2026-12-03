@@ -7,7 +7,8 @@ const G = 9.81;
 export function sidewaysGrip(car, race) {
   const tyres = 0.82 + 0.18 * car.tyre;
   const onGrass = car.offRoad ? 0.7 : 1;
-  return car.perf.grip * G * tyres * surfaceGrip(race.track, race.weather) * onGrass;
+  const cold = race.cold && car.lapsDone < 1 ? 0.9 : 1; // a cold morning: no grip till the tyres warm
+  return car.perf.grip * G * tyres * surfaceGrip(race.track, race.weather) * onGrass * cold;
 }
 
 // the speed this car can carry round a corner of the given radius without sliding

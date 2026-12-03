@@ -12,10 +12,19 @@ import mittenMills from './mittenMills.js';
 import anvilWorks from './anvilWorks.js';
 import kettleBend from './kettleBend.js';
 import wishboneWharf from './wishboneWharf.js';
+import shieldHill from './shieldHill.js';
+import bellRock from './bellRock.js';
+import kiteHeath from './kiteHeath.js';
+import hexNutYard from './hexNutYard.js';
+import cloverDowns from './cloverDowns.js';
+import starfishSands from './starfishSands.js';
+import eggCupLane from './eggCupLane.js';
+import diamondFair from './diamondFair.js';
 
 export const TRACK_DEFS = [
   crescentBay, keyholePier, fishtailQuay, theBoot, heartbreakHarbour, bowtieBoulevard,
   pearOrchard, arrowheadPoint, mittenMills, anvilWorks, kettleBend, wishboneWharf,
+  shieldHill, bellRock, kiteHeath, hexNutYard, cloverDowns, starfishSands, eggCupLane, diamondFair,
 ];
 
 const built = new Map();

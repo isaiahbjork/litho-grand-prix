@@ -5,6 +5,7 @@ import { clockText, lapTimeText } from '../hud/raceNumbers.js';
 import { openPosterSheet, sheetFoot } from './posterSheet.js';
 import { featsFor, FEATS } from '../race/raceFeats.js';
 import { classify } from '../race/photoFinish.js';
+import { medalFor } from '../race/lapMedals.js';
 import { cupPointsFor } from './cupTable.js';
 
 function cell(text, className = '') {
@@ -63,7 +64,8 @@ export function showResults(root, { race, onNext } = {}) {
   });
 
   const feats = featsFor(me, race, classify(race));
-  const mine = 'You: P' + me.place + ' of ' + order.length + ', ' + cupPointsFor(me.place) + ' pts · FEATS ' + feats.length + '/' + FEATS.length
+  const medal = medalFor(me, race);
+  const mine = (medal ? medal.name + ' LAP MEDAL · ' : '') + 'You: P' + me.place + ' of ' + order.length + ', ' + cupPointsFor(me.place) + ' pts · FEATS ' + feats.length + '/' + FEATS.length
     + (feats.length ? ': ' + feats.slice(0, 4).map((f) => f.name).join(', ') : '') + '.';
   const foot = sheetFoot(mine, 'ENTER: NEXT ROUND', next);
   put(page.sheet, head, table, foot.foot);

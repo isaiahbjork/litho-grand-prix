@@ -17,7 +17,7 @@ export const FEATS = [
   { id: 'tow-rider', name: 'TOW RIDER', test: (c) => c.towTime >= 20 },
   { id: 'sideways', name: 'SIDEWAYS', test: (c) => c.driftTime >= 6 },
   { id: 'perfect-start', name: 'PERFECT START', test: (c, r) => c.isPlayer && r.launch && r.launch.grade === 'PERFECT LAUNCH' },
-  { id: 'wet-win', name: 'WET WIN', test: (c, r, k) => k.winner.car === c && r.weather === 'rain' },
+  { id: 'wet-win', name: 'WET WIN', test: (c, r, k) => k.winner.car === c && r.weather !== 'dry' },
   { id: 'shower-proof', name: 'SHOWER PROOF', test: (c, r) => r.weatherPlan === 'showers' && c.place <= 3 },
   { id: 'wrong-way', name: 'WRONG WAY ROUND', test: (c, r) => r.track.reverse && c.place <= 3 },
   { id: 'fast-lap', name: 'FASTEST LAP', test: (c, r) => c.bestLap > 0 && r.cars.every((o) => !o.bestLap || o.bestLap >= c.bestLap) },

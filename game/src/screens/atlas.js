@@ -3,10 +3,10 @@ import { el, put } from '../hud/typeset.js';
 import { drawTrackShape } from '../hud/miniMap.js';
 import { openPosterSheet, sheetHead, sheetFoot } from './posterSheet.js';
 import { stepInGrid } from './gridKeys.js';
-import { cupFor } from '../race/cupPoints.js';
+import { cupFor, CUPS } from '../race/cupPoints.js';
 
 function columnsFor(count) {
-  return count <= 1 ? 1 : count <= 4 ? 2 : count <= 9 ? 3 : 4;
+  return count <= 1 ? 1 : count <= 4 ? 2 : count <= 9 ? 3 : count <= 12 ? 4 : 5;
 }
 
 function circuitCard(track, round, cols) {
@@ -48,7 +48,7 @@ export function showAtlas(root, { tracks = [], selectedId, onPick, onBrowse } = 
   });
   const foot = sheetFoot('', 'ENTER: RACE HERE', pick);
   const count = tracks.length === 1 ? 'one circuit' : tracks.length + ' circuits';
-  put(page.sheet, sheetHead('THE ATLAS', count + ' shaped like things you can name · every one raced both ways: ' + tracks.length * 2 + ' layouts · 3 cups'), grid, foot.foot);
+  put(page.sheet, sheetHead('THE ATLAS', count + ' shaped like things · raced both ways: ' + tracks.length * 2 + ' layouts · ' + CUPS.length + ' cups'), grid, foot.foot);
   let reverse = false;
 
   function select(i) {

@@ -29,3 +29,11 @@
 .atlas-grid--1 .atlas-card__surface, .atlas-grid--2 .atlas-card__surface { font-size: 0.9rem; }
 .atlas-grid--3 .atlas-card__name { font-size: 1.3rem; }
 .atlas-grid--3 .atlas-card__like { font-size: 0.86rem; }
+
+/* twenty circuits in five columns: smaller type so the shapes keep the room */
+.atlas-grid--5 .atlas-card { padding-top: 0.75rem; }
+.atlas-grid--5 .atlas-card__round { font-size: 0.48rem; letter-spacing: 0.08em; top: 0.22rem; left: 0.3rem; }
+.atlas-grid--5 .atlas-card__surface { font-size: 0.48rem; letter-spacing: 0.08em; }
+.atlas-grid--5 .atlas-card__name { font-size: 0.8rem; letter-spacing: 0.04em; }
+.atlas-grid--5 .atlas-card__like { font-size: 0.56rem; }
+.atlas-grid--5 .atlas-card__facts { font-size: 0.44rem; letter-spacing: 0.06em; }

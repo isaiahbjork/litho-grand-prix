@@ -2,11 +2,13 @@
 export const CUP_POINTS = [12, 9, 7, 5, 4, 3, 2, 1];
 export const CUP_ROUNDS = 4;
 
-// three cups of four circuits each, in the atlas's order
+// five cups of four circuits each, in the atlas's order
 export const CUPS = [
   { name: 'SEASIDE CUP', tracks: ['crescent-bay', 'keyhole-pier', 'fishtail-quay', 'the-boot'] },
   { name: 'COUNTRY CUP', tracks: ['heartbreak-harbour', 'bowtie-boulevard', 'pear-orchard', 'arrowhead-point'] },
   { name: 'MILL TOWN CUP', tracks: ['mitten-mills', 'anvil-works', 'kettle-bend', 'wishbone-wharf'] },
+  { name: 'HIGH DOWNS CUP', tracks: ['shield-hill', 'bell-rock', 'kite-heath', 'hex-nut-yard'] },
+  { name: 'FAIRGROUND CUP', tracks: ['clover-downs', 'starfish-sands', 'egg-cup-lane', 'diamond-fair'] },
 ];
 
 export function cupFor(trackId) {

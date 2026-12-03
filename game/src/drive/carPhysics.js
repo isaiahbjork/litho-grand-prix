@@ -49,7 +49,7 @@ export function stepCar(car, input, dt, race) {
   let acc = 0;
   if (v >= -0.2) {
     acc += perf.accel * car.launchBoost * (1 + 0.25 * car.tow) * car.throttle * Math.max(0, 1 - Math.pow(Math.max(v, 0) / top, 2.2));
-    if (v > 0.3) acc -= car.brake * perf.brake * (race.weather === 'rain' ? 0.85 : 1);
+    if (v > 0.3) acc -= car.brake * perf.brake * (race.weather !== 'dry' ? 0.85 : 1);
     else if (car.brake > 0.5 && car.throttle < 0.1) acc -= 3; // back out of trouble
   } else {
     acc += car.throttle * perf.accel + (car.brake > 0.5 ? (v > -6 ? -3 : 0) : 2.5);
@@ -66,5 +66,5 @@ export function stepCar(car, input, dt, race) {
   car.z += Math.cos(car.velHeading) * car.speed * dt;
   car.kmh = Math.abs(car.speed) * 3.6;
   car.sideLoad = (yaw * v) / 9.81; // lateral g, for body roll and tyre wear
-  wearTyres(car, dt);
+  wearTyres(car, dt, race);
 }

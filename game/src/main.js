@@ -1,7 +1,8 @@
 // Boots the poster: title, garage, atlas, then round after round of the Litho Cup, twelve cars to a grid.
 import { createRace, stepRace } from './race/raceState.js';
 import { classify } from './race/photoFinish.js';
-import { newCup, scoreRound, cupOver, cupTable, cupFor } from './race/cupPoints.js';
+import { newCup, scoreRound, cupOver, cupTable, cupFor, CUPS } from './race/cupPoints.js';
+import { WEATHERS } from './race/sunShowers.js';
 import { CAR_SPECS } from './cars/carBook.js';
 import { allTracks, trackById } from './tracks/trackBook.js';
 import { createRaceScene } from './scene/raceScene.js';
@@ -62,9 +63,10 @@ function startRace(trackId, options = {}) {
   return game.race;
 }
 
-// the Litho Cup's weather: round 1 dry, round 2 wet, round 3 dry, round 4 a sun shower from lap 2
+// every round of a cup gets its own weather, each cup a different run through the eight
 function cupWeather(round) {
-  return ['dry', 'rain', 'dry', 'showers'][round % 4];
+  const cupNo = Math.max(0, CUPS.findIndex((c) => c.tracks.includes(game.trackId.replace(/-reverse$/, ''))));
+  return WEATHERS[(round * 3 + cupNo) % WEATHERS.length];
 }
 
 // the cup the picked circuit belongs to, from that circuit on, all raced the way it was picked

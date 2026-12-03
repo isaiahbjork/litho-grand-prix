@@ -2,15 +2,18 @@
 // and a spray of mist off every fast car's rear wheels. Only built for a wet race.
 import * as THREE from 'three';
 
-const DROPS = 520;
+const DROPS = 840; // a downpour's worth; drizzle and rain draw fewer
 const BOX = 34; // metres: the cube of air around the camera that holds the rain
 const SPRAY_PER_CAR = 6;
 
-export function createRainStreaks(scene, carCount) {
+const DENSITY = { drizzle: 0.4, rain: 1, downpour: 1.6 };
+
+export function createRainStreaks(scene, carCount, kind = 'rain') {
   const geo = new THREE.PlaneGeometry(0.035, 1.5);
   const mat = new THREE.MeshBasicMaterial({ color: '#E8EEF2', transparent: true, opacity: 0.7, depthWrite: false, side: THREE.DoubleSide });
   const rain = new THREE.InstancedMesh(geo, mat, DROPS);
   rain.frustumCulled = false;
+  rain.count = Math.min(DROPS, Math.round(520 * (DENSITY[kind] || 1)));
   rain.renderOrder = 5;
   scene.add(rain);
 

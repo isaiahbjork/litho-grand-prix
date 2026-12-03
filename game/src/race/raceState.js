@@ -13,7 +13,7 @@ import { racingLine, speedEnvelope } from '../rivals/racingLine.js';
 import { driveRival } from '../rivals/rivalDriver.js';
 import { RIVALS } from '../rivals/rivalRoster.js';
 import { LIVERIES } from '../poster/inks.js';
-import { planWeather, stepShowers } from './sunShowers.js';
+import { planWeather, stepShowers, blowAcross } from './sunShowers.js';
 
 export function seededRandom(seed) {
   let a = seed >>> 0;
@@ -115,6 +115,7 @@ export function stepRace(race, dt, playerInput = idle) {
     const selfDriven = car.rival || car.autopilot || car.finished;
     const input = selfDriven ? driveRival(car, race, dt, rivalInput) : playerInput;
     stepCar(car, input, dt, race);
+    blowAcross(car, race, dt);
     locate(car, race);
     scrapeWalls(car, race, dt);
     watchCorners(car, race);
