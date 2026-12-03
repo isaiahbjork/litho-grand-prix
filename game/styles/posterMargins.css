@@ -44,7 +44,7 @@
 .margin-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; }
 .margin-rule { width: 0.08rem; height: 1.5rem; background: var(--ink); }
 .margin-stack { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
-.margin-row { display: flex; align-items: center; gap: 0.9rem; }
+.margin-row { display: flex; align-items: center; gap: 0.55rem; }
 
 /* lapCounter.js */
 .lap-counter { display: flex; align-items: baseline; gap: 0.28rem; }
@@ -95,10 +95,10 @@
 .purse-meter__banked { font-size: 2.1rem; line-height: 0.8; letter-spacing: 0; }
 
 /* inkSegments.js, towMeter.js, tyreGauge.js */
-.ink-segments { display: flex; align-items: center; gap: 0.38rem; }
-.ink-segments__label { font-size: 0.78rem; letter-spacing: 0.14em; }
+.ink-segments { display: flex; align-items: center; gap: 0.25rem; }
+.ink-segments__label { font-size: 0.66rem; letter-spacing: 0.08em; }
 .ink-segments__bar { display: flex; gap: 0.1rem; }
-.ink-segments__seg { width: 0.62rem; height: 0.7rem; box-sizing: border-box; border: 0.07rem solid var(--ink); }
+.ink-segments__seg { width: 0.44rem; height: 0.66rem; box-sizing: border-box; border: 0.07rem solid var(--ink); }
 .ink-segments__seg.is-on { background: var(--ink); }
 .tow-meter.is-towing .ink-segments__label { color: var(--teal); }
 .tow-meter .ink-segments__seg.is-on { background: var(--teal); border-color: var(--teal); }
@@ -120,6 +120,9 @@
   position: absolute; left: 0; right: 0; bottom: 0; height: 0.95rem;
   display: flex; align-items: center; justify-content: center;
   background: var(--ink); color: var(--paper, #F3E7CF);
-  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.6rem; letter-spacing: 0.14em;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.62rem; letter-spacing: 0.12em;
   white-space: nowrap; overflow: hidden;
 }
+
+.drift-meter.is-drifting .ink-segments__label { color: var(--vermilion, #E2432A); }
+.drift-meter .ink-segments__seg.is-on { background: var(--vermilion, #E2432A); border-color: var(--vermilion, #E2432A); }

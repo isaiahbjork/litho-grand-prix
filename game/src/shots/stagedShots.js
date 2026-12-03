@@ -38,12 +38,37 @@ const SHOTS = {
       lap: 2, time: 61.3, back: +(q.get('back') || 150), playerPlace: place,
       purse: 9, banked: 14, rivalBank: [16, 14, 12, 15, 13, 11, 14, 12, 10, 13, 12],
     });
+    race.player.autopilot = true; // the player drives the racing line flat out while the moment is set up
     runOn(game, +(q.get('run') || 1.4), null, kit.stepRace);
     const me = race.player;
+    me.autopilot = false;
     me.purse = 9;
     if (!me.corner || me.corner.grade !== 'EARLY') {
       const c = race.track.corners[race.track.corners.length - 1];
       me.corner = { n: c.n, name: c.name, grade: 'EARLY', earlyM: 18, pays: 4, t: race.time - 1.1 };
+    }
+    hold(game);
+  },
+  // mid-corner in a pack, the player's tail out on the handbrake: smoke, skid marks and the drift angle in the margin
+  drift(game, kit, q) {
+    game.specId = q.get('car') || 'cigar';
+    const place = +(q.get('place') || 5);
+    const race = game.startRace(q.get('track') || 'crescent-bay', { seed: +(q.get('seed') || 4), playerGrid: place - 1, weather: q.get('weather') || 'dry' });
+    packOnTrack(race, {
+      lap: 2, time: 58.6, back: +(q.get('back') || 425), playerPlace: place,
+      purse: 9, banked: 14, rivalBank: [16, 14, 12, 15, 13, 11, 14, 12, 10, 13, 12],
+    });
+    const me = race.player;
+    me.autopilot = true;
+    runOn(game, +(q.get('run') || 0.9), null, kit.stepRace);
+    me.autopilot = false;
+    const dir = me.nextCorner ? me.nextCorner.dir : 1;
+    const slide = { steer: dir, throttle: 1, brake: 0, handbrake: true };
+    runOn(game, +(q.get('slide') || 0.7), slide, kit.stepRace);
+    me.purse = 9;
+    if (!me.corner) {
+      const c = race.track.corners[Math.max(0, race.track.corners.length - 2)];
+      me.corner = { n: c.n, name: c.name, grade: 'EARLY', earlyM: 16, pays: 3, t: race.time - 4 };
     }
     hold(game);
   },
