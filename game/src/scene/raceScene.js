@@ -4,6 +4,7 @@ import { buildWorld } from '../world/buildWorld.js';
 import { createChaseCamera } from '../world/chaseCamera.js';
 import { buildCarModel } from '../carModels/buildCarModel.js';
 import { createRaceFeel } from '../feel/raceFeel.js';
+import { createRainStreaks } from '../feel/rainStreaks.js';
 
 let renderer = null;
 
@@ -19,10 +20,12 @@ export function createRaceScene(canvas, race) {
   const gl = sharedRenderer(canvas);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(60, 1.6, 0.5, 9000);
-  const world = buildWorld(race.track, {});
+  const wet = race.weather === 'rain';
+  const world = buildWorld(wet ? { ...race.track, ink: 'storm' } : race.track, {}); // a wet race is printed in the storm inks
   scene.add(world.group);
   const chase = createChaseCamera(camera);
   const feel = createRaceFeel(scene, race.track);
+  const rain = wet ? createRainStreaks(scene, race.cars.length) : null;
   const bodies = race.cars.map((car) => {
     const body = buildCarModel(car.spec, { livery: car.livery, isPlayer: car.isPlayer });
     scene.add(body);
@@ -56,14 +59,16 @@ export function createRaceScene(canvas, race) {
   function frame(dt, draw = true) {
     placeBodies(dt);
     if (race.lights !== lastLights) { world.setLights(race.lights); lastLights = race.lights; }
+    chase.update(race.player, dt, race); // the camera first: the sunburst sky follows it
     world.update(race, dt, camera);
-    chase.update(race.player, dt, race);
     feel.update(race, dt, camera, chase);
+    if (rain) rain.update(race, dt, camera);
     if (draw) gl.render(scene, camera);
   }
 
   function dispose() {
     feel.dispose();
+    if (rain) rain.dispose();
     world.dispose();
     scene.traverse((o) => {
       if (o.geometry) o.geometry.dispose();

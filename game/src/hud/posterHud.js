@@ -13,6 +13,7 @@ import { createCornerCall } from './cornerCall.js';
 import { createStartCall } from './startCall.js';
 import { createMiniMap } from './miniMap.js';
 import { createScaleImprint } from './scaleImprint.js';
+import { createWeatherStamp } from './weatherStamp.js';
 
 export function createHud(root, track, opts = {}) {
   const frame = el('div', 'poster-hud');
@@ -46,6 +47,7 @@ export function createHud(root, track, opts = {}) {
     createStartCall(skyCentre),
     createCornerCall(skyCentre),
     createMiniMap(sky, track),
+    createWeatherStamp(sky, track),
     createScaleImprint(frame),
   ];
   put(frame, sky, top, bottom);

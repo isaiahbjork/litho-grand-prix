@@ -62,6 +62,11 @@ function startRace(trackId, options = {}) {
   return game.race;
 }
 
+// the Litho Cup alternates: rounds 1 and 3 dry, rounds 2 and 4 in the rain
+function cupWeather(round) {
+  return round % 2 === 1 ? 'rain' : 'dry';
+}
+
 function cupTracks() {
   const all = allTracks().map((t) => t.id);
   const first = all.indexOf(game.trackId);
@@ -77,7 +82,7 @@ function showRoundResults() {
     onNext: () => {
       if (cupOver(game.cup)) { endRace(); toTitle(); return; }
       game.round = game.cup.round;
-      startRace(game.cup.trackIds[game.cup.round]);
+      startRace(game.cup.trackIds[game.cup.round], { weather: cupWeather(game.cup.round) });
     },
   }));
 }
@@ -110,7 +115,7 @@ function handleTaps() {
   for (const code of keys.takeTaps()) {
     if (!game.race || game.screen) continue;
     if (code === 'KeyP' || code === 'Escape') game.paused = !game.paused;
-    if (code === 'KeyR') startRace(game.trackId, { seed: 1 + game.round });
+    if (code === 'KeyR') startRace(game.trackId, { seed: 1 + game.round, weather: game.race.weather });
     if (code === 'KeyM') audio.mute('toggle');
   }
 }

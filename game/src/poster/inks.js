@@ -39,6 +39,8 @@ export const TRACK_INKS = {
   desert: { ground: INK.sand, verge: '#DDB877', road: '#4A4650', far: '#C96F2B', sky: '#F9D7A0', sun: INK.vermilion },
   alpine: { ground: '#A7C4B5', verge: '#B9D2C4', road: '#3E4350', far: '#5B7FA6', sky: '#DCE9E4', sun: INK.cream },
   dusk: { ground: '#56708A', verge: '#63809B', road: '#2C3140', far: '#2B3A5C', sky: '#F29C6B', sun: INK.cream },
+  // a wet day: the same plates printed over a grey wash, the road dark and shining
+  storm: { ground: '#6F8A7C', verge: '#7E998B', road: '#2A2F3A', far: '#3F5370', sky: '#B9C3CC', sun: '#E9E4D6' },
 };
 
 export function trackInks(track) {

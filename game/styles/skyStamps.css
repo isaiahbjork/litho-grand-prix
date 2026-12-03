@@ -101,3 +101,13 @@
   white-space: nowrap;
   overflow: hidden;
 }
+
+/* weatherStamp.js: a paper tag hung top-left on a wet race */
+.weather-stamp {
+  position: absolute; top: 0.45rem; left: 0.7rem;
+  padding: 0.25rem 0.45rem 0.22rem; background: var(--paper); border: 0.1rem solid var(--ink);
+  box-shadow: 0.16rem 0.16rem 0 rgba(29, 36, 51, 0.3); transform: rotate(-2deg);
+  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; color: var(--ink);
+}
+.weather-stamp__head { font-weight: 700; font-size: 0.95rem; letter-spacing: 0.08em; color: #2F6DA8; line-height: 1; }
+.weather-stamp__line { font-weight: 600; font-size: 0.55rem; letter-spacing: 0.14em; margin-top: 0.12rem; }

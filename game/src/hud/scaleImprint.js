@@ -20,6 +20,7 @@ export function createScaleImprint(root) {
     `${n.cars} CARS IN ${n.classes} CLASSES`,
     `${n.corners} NAMED CORNERS`,
     `${n.surfaces} SURFACES`,
+    `DRY OR RAIN`,
     `12 ON THE GRID`,
     `${n.rounds}-ROUND LITHO CUP`,
     `THE LINE PAYS`,

@@ -33,7 +33,7 @@ const SHOTS = {
   cover(game, kit, q) {
     game.specId = q.get('car') || 'cigar';
     const place = +(q.get('place') || 5);
-    const race = game.startRace(q.get('track') || 'crescent-bay', { seed: +(q.get('seed') || 4), playerGrid: place - 1 });
+    const race = game.startRace(q.get('track') || 'crescent-bay', { seed: +(q.get('seed') || 4), playerGrid: place - 1, weather: q.get('weather') || 'dry' });
     packOnTrack(race, {
       lap: 2, time: 61.3, back: +(q.get('back') || 150), playerPlace: place,
       purse: 9, banked: 14, rivalBank: [16, 14, 12, 15, 13, 11, 14, 12, 10, 13, 12],
@@ -50,7 +50,7 @@ const SHOTS = {
   // the grid under five red lamps, a breath before they go out
   start(game, kit, q) {
     game.specId = q.get('car') || 'cigar';
-    const race = game.startRace(q.get('track') || 'crescent-bay', { seed: +(q.get('seed') || 2), playerGrid: +(q.get('grid') || 7) });
+    const race = game.startRace(q.get('track') || 'crescent-bay', { seed: +(q.get('seed') || 2), playerGrid: +(q.get('grid') || 7), weather: q.get('weather') || 'dry' });
     const foot = { steer: 0, throttle: 1, brake: 0, handbrake: false };
     let guard = 0;
     while (race.lights < 5 && guard++ < 4000) kit.stepRace(race, STEP, { steer: 0, throttle: 0, brake: 0 });
@@ -60,7 +60,7 @@ const SHOTS = {
   // just after lights out: the launch graded, smoke off the line
   launch(game, kit, q) {
     game.specId = q.get('car') || 'cigar';
-    const race = game.startRace(q.get('track') || 'crescent-bay', { seed: +(q.get('seed') || 2), playerGrid: +(q.get('grid') || 7) });
+    const race = game.startRace(q.get('track') || 'crescent-bay', { seed: +(q.get('seed') || 2), playerGrid: +(q.get('grid') || 7), weather: q.get('weather') || 'dry' });
     let guard = 0;
     while (race.time < -0.1 && guard++ < 6000 || race.phase === 'grid') kit.stepRace(race, STEP, { steer: 0, throttle: 0, brake: 0 });
     race.player.autopilot = true;
@@ -82,7 +82,7 @@ const SHOTS = {
   // a whole race run by the game itself, then the classification it produced
   finish(game, kit, q) {
     game.specId = q.get('car') || 'cigar';
-    const race = game.startRace(q.get('track') || 'crescent-bay', { seed: +(q.get('seed') || 3), playerGrid: +(q.get('grid') || 7) });
+    const race = game.startRace(q.get('track') || 'crescent-bay', { seed: +(q.get('seed') || 3), playerGrid: +(q.get('grid') || 7), weather: q.get('weather') || 'dry' });
     race.player.autopilot = true;
     let guard = 0;
     const foot = { steer: 0, throttle: 1, brake: 0, handbrake: false };
