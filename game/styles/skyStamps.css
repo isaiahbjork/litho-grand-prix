@@ -1,0 +1,103 @@
+/* The only things allowed on the picture, all hung in the sky under the top margin: corner call, start lamps, mini-map stamp. */
+.sky-slot {
+  position: absolute;
+  top: 2.6rem;
+  left: 0;
+  right: 0;
+  height: 7.2rem; /* never more than the top 30% of the picture: the road stays clear */
+}
+.sky-slot__centre {
+  position: absolute;
+  top: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* cornerCall.js: a notched poster ribbon */
+.corner-call {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.16rem;
+  padding: 0.32rem 1.7rem 0.38rem;
+  background: var(--ink);
+  color: var(--cream);
+  white-space: nowrap;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.7rem) 50%, 100% 100%, 0 100%, 0.7rem 50%);
+}
+.corner-call.is-up { display: flex; }
+.corner-call__kicker { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.16em; }
+.corner-call__pays { font-size: 1.6rem; line-height: 0.86; letter-spacing: 0.08em; color: var(--mustard); }
+.corner-call--late .corner-call__pays { color: var(--rose); }
+.corner-call--spill { background: var(--vermilion); }
+.corner-call--spill .corner-call__pays { color: var(--cream); }
+.corner-call--bank { background: var(--mustard); color: var(--ink); }
+.corner-call--bank .corner-call__pays { color: var(--ink); }
+
+/* startCall.js: five lamps on an ink bar, then the words LIGHTS OUT */
+.start-call { display: none; flex-direction: column; align-items: center; gap: 0.3rem; }
+.start-call.is-up { display: flex; }
+.start-call__lamps { display: flex; gap: 0.45rem; padding: 0.35rem 0.6rem; background: var(--ink); }
+.start-call__lamp {
+  width: 1.5rem;
+  height: 1.5rem;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 0.1rem solid var(--cream);
+  background: #39415A;
+}
+.start-call__lamp.is-lit { background: var(--vermilion); }
+.start-call__word {
+  font-size: 1.5rem;
+  line-height: 0.86;
+  letter-spacing: 0.14em;
+  padding: 0.2rem 0.7rem 0.26rem;
+  background: var(--paper);
+  border: 0.1rem solid var(--ink);
+  white-space: nowrap;
+}
+.start-call__word:empty { display: none; }
+.start-call.is-out .start-call__word { background: var(--vermilion); border-color: var(--vermilion); color: var(--cream); }
+
+/* miniMap.js: a paper stamp hanging from the top margin on two threads */
+.mini-map {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.7rem;
+  width: 7rem;
+  box-sizing: border-box;
+  padding: 0.22rem 0.25rem 0.2rem;
+  background: var(--paper);
+  border: 0.1rem solid var(--ink);
+  box-shadow: 0.16rem 0.16rem 0 rgba(29, 36, 51, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12rem;
+}
+.mini-map::before,
+.mini-map::after {
+  content: '';
+  position: absolute;
+  top: -0.55rem;
+  width: 0.07rem;
+  height: 0.45rem;
+  background: var(--ink);
+}
+.mini-map::before { left: 1.2rem; }
+.mini-map::after { right: 1.2rem; }
+.mini-map__canvas { display: block; width: 6.3rem; height: 4.7rem; }
+.mini-map__name {
+  width: 100%;
+  padding-top: 0.16rem;
+  border-top: 0.05rem solid var(--ink);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}

@@ -1,0 +1,78 @@
+/* The title poster: a paper title block, a window onto the picture, and a paper rules block with PRESS ENTER. */
+.poster-sheet.title-poster { padding: 0; background: transparent; cursor: pointer; }
+.poster-sheet.title-poster::before { display: none; }
+
+.title-poster__top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.6rem 1rem 0.5rem;
+  background: var(--paper);
+  border-bottom: 0.18rem solid var(--ink);
+}
+.title-poster__kicker { font-size: 0.95rem; }
+.title-poster__name { font-size: 5.3rem; line-height: 0.8; letter-spacing: 0.05em; margin-right: -0.05em; white-space: nowrap; }
+
+.title-poster__picture { flex: 1; min-height: 0; position: relative; }
+/* with no live picture behind: print a sunburst, a hill and a road in flat inks */
+.title-poster__picture.is-printed {
+  background:
+    radial-gradient(circle at 50% 100%, var(--cream) 0 3.4rem, transparent 3.45rem),
+    repeating-conic-gradient(from -5deg at 50% 100%, var(--mustard) 0 10deg, var(--rose) 0 20deg);
+}
+.title-poster__picture.is-printed::before {
+  content: '';
+  position: absolute;
+  inset: 62% 0 0 0;
+  background: var(--teal);
+  clip-path: polygon(0 55%, 18% 20%, 34% 60%, 60% 0, 82% 50%, 100% 15%, 100% 100%, 0 100%);
+}
+.title-poster__picture.is-printed::after {
+  content: '';
+  position: absolute;
+  inset: 78% 0 0 0;
+  background: var(--ink);
+  clip-path: polygon(47% 0, 53% 0, 72% 100%, 28% 100%);
+}
+
+.title-poster__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem 1.4rem 0.7rem;
+  background: var(--paper);
+  border-top: 0.18rem solid var(--ink);
+}
+.title-poster__row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.title-poster__row--last { padding-top: 0.5rem; border-top: 0.08rem solid var(--ink); }
+.title-poster__rule { display: flex; flex-direction: column; gap: 0.25rem; }
+.title-poster__pays { font-size: 3.6rem; line-height: 0.8; letter-spacing: 0.05em; color: var(--vermilion); white-space: nowrap; }
+.title-poster__pays-note { font-size: 1rem; }
+.title-poster__how { display: flex; flex-direction: column; gap: 0.3rem; }
+.title-poster__step { display: flex; align-items: center; gap: 0.5rem; font-size: 1.22rem; letter-spacing: 0.1em; white-space: nowrap; }
+.title-poster__step-n {
+  width: 1.35rem;
+  height: 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 1.1rem;
+  letter-spacing: 0;
+}
+.title-poster__scale { font-size: 1.3rem; letter-spacing: 0.16em; white-space: nowrap; }
+.title-poster__enter {
+  padding: 0.3rem 1rem 0.36rem;
+  background: var(--vermilion);
+  color: var(--cream);
+  font-size: 1.5rem;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+  animation: title-poster-blink 1.1s steps(2, jump-none) infinite;
+}
+@keyframes title-poster-blink {
+  from { background: var(--vermilion); }
+  to { background: var(--ink); }
+}

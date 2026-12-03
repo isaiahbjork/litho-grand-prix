@@ -1,0 +1,31 @@
+/* The atlas: one card per circuit, the shape drawn big in ink over its name and facts; the grid fits 1 to 12 circuits. */
+.atlas-card {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.14rem;
+  padding: 0.3rem 0.4rem 0.32rem;
+  background: var(--cream);
+  border: 0.1rem solid var(--ink);
+  cursor: pointer;
+}
+.atlas-card.is-picked { border: 0.3rem solid var(--vermilion); padding: 0.1rem 0.2rem 0.12rem; background: #FFFDF3; }
+.atlas-card__shape { flex: 1 1 0; min-height: 0; height: 0; width: 100%; object-fit: contain; }
+.atlas-card__round { position: absolute; top: 0.3rem; left: 0.4rem; font-size: 0.62rem; letter-spacing: 0.16em; }
+.atlas-card__surface { position: absolute; top: 0.3rem; right: 0.4rem; font-size: 0.62rem; letter-spacing: 0.16em; color: var(--vermilion); }
+.atlas-card__name { font-size: 1.1rem; line-height: 0.88; letter-spacing: 0.1em; white-space: nowrap; }
+.atlas-card__like { font-size: 0.74rem; white-space: nowrap; }
+.atlas-card__facts { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em; white-space: nowrap; }
+
+/* fewer circuits, bigger type */
+.atlas-grid--1 .atlas-card__name, .atlas-grid--2 .atlas-card__name { font-size: 1.7rem; }
+.atlas-grid--1 .atlas-card__like, .atlas-grid--2 .atlas-card__like { font-size: 1.05rem; }
+.atlas-grid--1 .atlas-card__facts, .atlas-grid--2 .atlas-card__facts { font-size: 0.9rem; }
+.atlas-grid--1 .atlas-card__round, .atlas-grid--2 .atlas-card__round,
+.atlas-grid--1 .atlas-card__surface, .atlas-grid--2 .atlas-card__surface { font-size: 0.9rem; }
+.atlas-grid--3 .atlas-card__name { font-size: 1.3rem; }
+.atlas-grid--3 .atlas-card__like { font-size: 0.86rem; }

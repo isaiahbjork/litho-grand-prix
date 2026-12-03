@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LITHO GRAND PRIX — the line pays</title>
+  <link rel="stylesheet" href="./styles/poster.css">
+  <style>
+    /* the page is a poster designed at 768 x 480: one rem is 16 px at that size and everything scales with the window */
+    html { font-size: calc(min(100vw / 768, 100vh / 480) * 16px); }
+    body { margin: 0; overflow: hidden; background: #F3E7CF; }
+    #picture { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  </style>
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+  <canvas id="picture" aria-label="The race: a lithograph poster you drive"></canvas>
+  <div id="margins" aria-label="Lap, place, speed and purse, typeset in the poster's margins"></div>
+  <div id="screens" aria-label="Title, garage, atlas and results"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

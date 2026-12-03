@@ -1,0 +1,60 @@
+/* The poster sheet: the full-window paper page, ruled border, headline row and foot shared by every screen. */
+.poster-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 0.85rem 1.1rem 0.75rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--poster-caps);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.poster-sheet::before {
+  content: '';
+  position: absolute;
+  inset: 0.32rem;
+  border: 0.1rem solid var(--ink);
+  pointer-events: none;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0.15rem 0.3rem;
+  border-bottom: 0.15rem solid var(--ink);
+}
+.sheet-head__title { font-size: 2.2rem; line-height: 0.82; letter-spacing: 0.1em; white-space: nowrap; }
+.sheet-head__note { font-size: 0.95rem; white-space: nowrap; }
+
+.sheet-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.32rem 0.15rem 0;
+  border-top: 0.15rem solid var(--ink);
+}
+.sheet-foot__print { flex: 1; min-width: 0; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sheet-enter {
+  padding: 0.24rem 0.75rem 0.3rem;
+  background: var(--vermilion);
+  color: var(--cream);
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sheet-grid { flex: 1; min-height: 0; display: grid; gap: 0.42rem; padding: 0.42rem 0; }
+
+.car-silhouette { display: block; }

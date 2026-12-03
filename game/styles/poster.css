@@ -1,0 +1,9 @@
+/* The one stylesheet index.html links: it pulls in the type, the margins, the sky stamps and the poster screens. */
+@import url('./posterType.css');
+@import url('./posterMargins.css');
+@import url('./skyStamps.css');
+@import url('./posterSheet.css');
+@import url('./garageCards.css');
+@import url('./atlasCards.css');
+@import url('./photoFinish.css');
+@import url('./titlePoster.css');

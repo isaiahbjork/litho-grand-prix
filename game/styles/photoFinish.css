@@ -1,0 +1,73 @@
+/* The results sheet: PHOTO FINISH headline, the two-lane finish photograph, and the classification table (also the cup table). */
+.finish-head {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 0 0.15rem 0.35rem;
+  border-bottom: 0.15rem solid var(--ink);
+}
+.finish-head__words { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.28rem; }
+.finish-head__title { font-size: 3.5rem; line-height: 0.8; letter-spacing: 0.05em; white-space: nowrap; }
+.finish-head__where { font-size: 0.9rem; white-space: nowrap; }
+.finish-head__won { display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end; gap: 0.2rem; }
+.finish-head__by { font-size: 1.05rem; letter-spacing: 0.2em; }
+.finish-head__margin { font-size: 3.1rem; line-height: 0.8; letter-spacing: 0.02em; color: var(--vermilion); white-space: nowrap; }
+
+/* the photograph: two lanes, noses to the right, a chequered post at the line */
+.finish-photo {
+  --sil-paper: var(--cream);
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: 13rem;
+  height: 3.9rem;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  padding: 0.15rem 0.75rem 0.15rem 0.3rem;
+  background: var(--cream);
+  border: 0.1rem solid var(--ink);
+}
+.finish-photo__lane { min-height: 0; display: flex; justify-content: flex-end; align-items: flex-end; }
+.finish-photo__lane + .finish-photo__lane { border-top: 0.05rem solid var(--ink); }
+.finish-photo__lane .car-silhouette { height: 100%; width: auto; }
+.finish-photo__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0.42rem;
+  width: 0.5rem;
+  background: conic-gradient(var(--ink) 25%, var(--cream) 0 50%, var(--ink) 0 75%, var(--cream) 0) 0 0 / 0.5rem 0.5rem;
+  border-left: 0.05rem solid var(--ink);
+  border-right: 0.05rem solid var(--ink);
+  opacity: 0.9;
+  mix-blend-mode: multiply;
+}
+
+.finish-table { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0.3rem 0 0.35rem; }
+.finish-row {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 2.7rem 1.05fr 1.6fr 5.2rem 5.2rem 5.6rem 3.2rem;
+  align-items: center;
+  column-gap: 0.5rem;
+  padding: 0 0.45rem;
+  font-size: 1.04rem;
+  letter-spacing: 0.06em;
+  border-bottom: 0.04rem solid rgba(29, 36, 51, 0.35);
+}
+.finish-row--head { flex: 0 0 1.05rem; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.18em; border-bottom: 0.08rem solid var(--ink); }
+.finish-row.is-winner { background: var(--mustard); }
+.finish-row.is-player { background: var(--vermilion); color: var(--cream); border-bottom-color: var(--vermilion); }
+.finish-cell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.finish-cell.is-num { text-align: right; }
+.finish-cell--pos { font-size: 1.2rem; letter-spacing: 0; }
+.finish-cell--cup { font-size: 1.2rem; letter-spacing: 0; }
+
+/* cupTable.js reuses the rows with its own columns and a points bar */
+.cup-row { grid-template-columns: 2.7rem 1.1fr 1.5fr 3.4rem 3.4rem 11rem; }
+.cup-row__points { display: flex; align-items: center; justify-content: flex-end; gap: 0.4rem; overflow: visible; }
+.cup-row__points b { min-width: 2rem; font-size: 1.2rem; }
+.cup-row__bar { height: 0.55rem; background: currentColor; }

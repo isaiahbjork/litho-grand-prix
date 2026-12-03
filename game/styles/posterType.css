@@ -1,0 +1,53 @@
+/* Poster type: the two typefaces and the ink variables that every margin, stamp and screen is printed with. */
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-weight: 500;
+  font-display: block;
+  src: url('../vendor/fonts/BarlowCondensed-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-weight: 600;
+  font-display: block;
+  src: url('../vendor/fonts/BarlowCondensed-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-weight: 700;
+  font-display: block;
+  src: url('../vendor/fonts/BarlowCondensed-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-weight: 100 900;
+  font-display: block;
+  src: url('../vendor/fonts/Fraunces-var.woff2') format('woff2');
+}
+
+:root {
+  --paper: #F3E7CF;
+  --paper-dark: #E4D3B0;
+  --ink: #1D2433;
+  --vermilion: #E2432A;
+  --mustard: #F0B429;
+  --teal: #1F8A8A;
+  --sea: #2F6DA8;
+  --sage: #7FA37A;
+  --rose: #F4B6A0;
+  --cream: #FFF6E0;
+  --poster-caps: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  --poster-flourish: 'Fraunces', Georgia, 'Times New Roman', serif;
+}
+
+/* The whole page is designed at 768 x 480 and scales with the window: 1rem = 16px at that size. */
+html {
+  font-size: calc(min(100vw / 768, 100vh / 480) * 16px);
+}
+
+.poster-flourish {
+  font-family: var(--poster-flourish);
+  font-style: italic;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}

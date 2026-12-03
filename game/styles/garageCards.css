@@ -1,0 +1,61 @@
+/* The garage: twelve cards in a 4 x 3 grid, each a black car silhouette over its name, class and four stat bars. */
+.garage-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+
+.garage-card {
+  --sil-paper: var(--cream);
+  position: relative;
+  box-sizing: border-box;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  padding: 0.3rem 0.42rem 0.3rem;
+  background: var(--cream);
+  border: 0.1rem solid var(--ink);
+  cursor: pointer;
+}
+.garage-card.is-picked {
+  border: 0.3rem solid var(--vermilion);
+  padding: 0.1rem 0.22rem 0.1rem;
+  background: #FFFDF3;
+}
+.garage-card__car { flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: center; padding-top: 0.5rem; }
+.garage-card__car .car-silhouette { height: 100%; width: 100%; }
+.garage-card__roundel {
+  position: absolute;
+  top: 0.26rem;
+  left: 0.32rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 0.08rem solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  letter-spacing: 0;
+}
+.garage-card__class { position: absolute; top: 0.3rem; right: 0.4rem; font-size: 0.62rem; letter-spacing: 0.16em; }
+.garage-card.is-picked .garage-card__class { color: var(--vermilion); }
+.garage-card__name {
+  font-size: 0.98rem;
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-top: 0.06rem solid var(--ink);
+  padding-top: 0.2rem;
+}
+.garage-card__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.14rem 0.5rem; }
+
+/* the picked car's blurb gets two lines in the foot */
+.garage .sheet-foot { min-height: 2.25rem; box-sizing: border-box; }
+.garage .sheet-foot__print { white-space: normal; font-size: 0.84rem; line-height: 1.12; }
+
+.stat-bar { display: flex; align-items: center; gap: 0.22rem; font-size: 0.56rem; font-weight: 600; letter-spacing: 0.1em; }
+.stat-bar__label { width: 2.25rem; }
+.stat-bar__track { flex: 1; height: 0.36rem; background: var(--paper-dark); }
+.stat-bar__fill { height: 100%; background: var(--ink); }
+.garage-card.is-picked .stat-bar__fill { background: var(--vermilion); }

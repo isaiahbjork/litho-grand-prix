@@ -1,0 +1,10 @@
+{
+  "name": "litho-grand-prix",
+  "private": true,
+  "type": "module",
+  "description": "Litho Grand Prix: a racing game drawn as a 1930s lithograph race poster, for make.fun's best racing game bounty",
+  "scripts": {
+    "serve": "node serve.ts",
+    "build": "node main.ts"
+  }
+}
