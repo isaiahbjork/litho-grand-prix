@@ -74,6 +74,7 @@ export function createSpeedLines(scene, track) {
       off[i] -= player.speed * dt * 0.85;
       if (off[i] < -BEHIND) deal(i, false);
       if (i >= active) { hide(i); continue; }
+      if (high[i] < 0.5 && off[i] < 3) { hide(i); continue; } // road-level streaks stay ahead of the car, never under the lens
       const d = track.wrap(player.s + off[i]) / track.step;
       const k = Math.floor(d) % track.count;
       const along = (d - Math.floor(d)) * track.step;
@@ -99,10 +100,10 @@ export function createSpeedLines(scene, track) {
         if (j >= n) { hide(i); continue; }
         const flick = 0.78 + 0.22 * Math.sin(clock * 11 + j * 2.1 + c * 1.3);
         let len = (2.2 + 4.5 * quick + 4 * Math.max(0, (car.kmh - 170) / 40)) * flick;
-        if (car === player) len = Math.min(len, 3.6 + j * 0.35); // the chase camera sits 7.5 m back: taper before it
+        if (car === player) len = Math.min(len, 1.7 + j * 0.25); // the chase camera sits 7.5 m back: taper well before it
         const x = car.x - fx * 2.0 + fz * TAIL_LAT[j];
         const z = car.z - fz * 2.0 - fx * TAIL_LAT[j];
-        place(i, x, TAIL_Y[j], z, gx, gz, len, 0.13 + 0.05 * quick, camera);
+        place(i, x, TAIL_Y[j], z, gx, gz, len, car === player ? 0.07 + 0.03 * quick : 0.13 + 0.05 * quick, camera);
       }
     }
     mesh.instanceMatrix.needsUpdate = true;

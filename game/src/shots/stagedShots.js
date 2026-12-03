@@ -32,9 +32,10 @@ const SHOTS = {
   // lap 2 of 3: out of the last corner in a pack, a purse to bank, the line and its gantry dead ahead
   cover(game, kit, q) {
     game.specId = q.get('car') || 'cigar';
-    const race = game.startRace(q.get('track') || 'crescent-bay', { seed: +(q.get('seed') || 4), playerGrid: 3 });
+    const place = +(q.get('place') || 5);
+    const race = game.startRace(q.get('track') || 'crescent-bay', { seed: +(q.get('seed') || 4), playerGrid: place - 1 });
     packOnTrack(race, {
-      lap: 2, time: 61.3, back: +(q.get('back') || 150), playerPlace: 3,
+      lap: 2, time: 61.3, back: +(q.get('back') || 150), playerPlace: place,
       purse: 9, banked: 14, rivalBank: [16, 14, 12, 15, 13, 11, 14, 12, 10, 13, 12],
     });
     runOn(game, +(q.get('run') || 1.4), null, kit.stepRace);

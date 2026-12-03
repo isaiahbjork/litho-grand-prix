@@ -27,7 +27,7 @@
   padding: 0 0.75rem;
 }
 .margin-band--top { top: 0; height: 2.6rem; border-bottom: 0.15rem solid var(--ink); }
-.margin-band--bottom { bottom: 0; height: 3.1rem; border-top: 0.15rem solid var(--ink); grid-template-columns: auto 1fr auto; }
+.margin-band--bottom { bottom: 0.95rem; height: 3.1rem; border-top: 0.15rem solid var(--ink); grid-template-columns: auto 1fr auto; }
 .margin-band::after {
   content: '';
   position: absolute;
@@ -114,3 +114,12 @@
 .speed-readout__unit { font-size: 0.9rem; letter-spacing: 0.12em; }
 .speed-readout__gear { background: var(--ink); color: var(--cream); font-size: 0.8rem; letter-spacing: 0.1em; padding: 0.08rem 0.32rem 0.12rem; }
 .speed-readout.is-flat-out .speed-readout__kmh { color: var(--vermilion); }
+
+/* the printer's imprint: one ink strip under the bottom band, counting what the game holds */
+.scale-imprint {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 0.95rem;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--ink); color: var(--paper, #F3E7CF);
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.6rem; letter-spacing: 0.14em;
+  white-space: nowrap; overflow: hidden;
+}

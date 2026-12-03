@@ -50,7 +50,8 @@ export function createTowRibbons(scene) {
     const fx = Math.sin(car.heading), fz = Math.cos(car.heading);
     // off the leader's tail corners, down both flanks of the towed car and away past its tail: it sits in a tunnel of air
     const ax = lead.x - lfx * 2.1 + lfz * side * 0.7, az = lead.z - lfz * 2.1 - lfx * side * 0.7;
-    const bx = car.x - fx * 3.4 + fz * side * 1.4, bz = car.z - fz * 3.4 - fx * side * 1.4;
+    const past = car.isPlayer ? -1.4 : 3.4; // the player's ribbons stop at its nose, clear of the chase camera's lens
+    const bx = car.x - fx * past + fz * side * 1.4, bz = car.z - fz * past - fx * side * 1.4;
     const len = Math.hypot(bx - ax, bz - az) || 1;
     const ux = (bx - ax) / len, uz = (bz - az) / len;
     const half = 0.06 + 0.07 * car.tow;
