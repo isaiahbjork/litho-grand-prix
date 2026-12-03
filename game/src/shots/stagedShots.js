@@ -39,7 +39,7 @@ const SHOTS = {
       purse: 9, banked: 14, rivalBank: [16, 14, 12, 15, 13, 11, 14, 12, 10, 13, 12],
     });
     race.player.autopilot = true; // the player drives the racing line flat out while the moment is set up
-    runOn(game, +(q.get('run') || 1.4), null, kit.stepRace);
+    runOn(game, +(q.get('run') || 0.8), null, kit.stepRace);
     const me = race.player;
     me.autopilot = false;
     me.purse = 9;
