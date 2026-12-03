@@ -72,6 +72,19 @@ const SHOTS = {
     }
     hold(game);
   },
+  // the last lap's crossing: the winner takes the flag under the chequered gantry with the field a breath behind
+  line(game, kit, q) {
+    game.specId = q.get('car') || 'cigar';
+    const race = game.startRace(q.get('track') || 'anvil-works', { seed: 1, playerGrid: +(q.get('grid') || 7), weather: q.get('weather') || 'dry' });
+    race.player.autopilot = true;
+    const foot = { steer: 0, throttle: 1, brake: 0, handbrake: false };
+    const near = () => { const L = race.order[0]; return L.lapsDone === race.laps - 1 && race.track.length - L.s < +(q.get('near') || 60); };
+    let guard = 0;
+    while (!near() && race.finishers.length === 0 && guard++ < 60000) kit.stepRace(race, STEP, foot);
+    while (race.finishers.length === 0 && guard++ < 62000) runOn(game, 1 / 30, foot, kit.stepRace);
+    runOn(game, +(q.get('after') || 0.12), foot, kit.stepRace);
+    hold(game);
+  },
   // the grid under five red lamps, a breath before they go out
   start(game, kit, q) {
     game.specId = q.get('car') || 'cigar';

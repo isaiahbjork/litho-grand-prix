@@ -26,6 +26,23 @@ export function createCornerCall(parent) {
   let seenEvent = null;
   let until = -Infinity;
   let up = false;
+  let flagFor = null; // the finisher the chequered-flag call was last made for
+
+  // the flag: when the winner crosses, and again when you do
+  function sayFlag(race, me, now) {
+    const winner = race.finishers[0];
+    const surname = (car) => car.driver.split(' ').pop().toUpperCase();
+    if (me.finished) {
+      const second = race.finishers[1];
+      const big = winner === me
+        ? (second ? 'WON BY ' + (second.finished ? second.finishTime - me.finishTime : second.gapLeader).toFixed(3) + ' S' : 'YOU WIN')
+        : 'P' + me.place + ' · ' + (me.finishTime - winner.finishTime).toFixed(3) + ' S OFF THE WIN';
+      const close = race.finishers.length > 1 && Math.abs(race.finishers[1].finishTime - winner.finishTime) < 0.25;
+      say('bank', (close ? 'PHOTO FINISH' : 'CHEQUERED FLAG') + ' · LAP ' + race.laps + ' OF ' + race.laps, big, now);
+    } else {
+      say('bank', 'CHEQUERED FLAG · LAP ' + race.laps + ' OF ' + race.laps, surname(winner) + ' WINS · YOU +' + Math.max(0, me.gapLeader).toFixed(2) + ' S', now);
+    }
+  }
 
   function say(kind, small, big, now) {
     box.className = 'corner-call is-up corner-call--' + kind;
@@ -70,7 +87,12 @@ export function createCornerCall(parent) {
         }
         seenEvent = newest;
       }
-      if (up && now > until) {
+      const flagged = me.finished ? me : race.finishers && race.finishers[0];
+      if (flagged && flagged !== flagFor) {
+        flagFor = flagged;
+        sayFlag(race, me, now);
+      }
+      if (up && now > until && !flagFor) {
         up = false;
         box.className = 'corner-call';
       }
