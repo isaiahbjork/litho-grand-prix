@@ -5,7 +5,7 @@ export default {
   shape: 'an arrowhead',
   place: 'the flint headland',
   landmark: 'airship',
-  surface: 'dirt',
+  surface: 'gravel',
   ink: 'desert',
   laps: 3,
   width: 15,

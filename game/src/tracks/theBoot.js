@@ -5,7 +5,7 @@ export default {
   shape: 'a boot',
   place: 'the cobblers\' quarter',
   landmark: 'obelisk',
-  surface: 'tarmac',
+  surface: 'sand',
   ink: 'desert',
   laps: 3,
   width: 14,

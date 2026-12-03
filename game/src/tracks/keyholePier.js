@@ -5,7 +5,7 @@ export default {
   shape: 'a keyhole',
   place: 'the old pier head',
   landmark: 'ferrisWheel',
-  surface: 'tarmac',
+  surface: 'boards',
   ink: 'harbour',
   laps: 3,
   width: 14,

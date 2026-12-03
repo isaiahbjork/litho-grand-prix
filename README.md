@@ -15,9 +15,10 @@ them within a couple of seconds for the whole race, and the last crossing of the
 thousandth.
 
 Twelve circuits, each shaped like a thing you can name from the map (a crescent, a keyhole, a fish, a boot,
-a kettle), on tarmac, cobbles and dirt, every one raced both ways: 24 layouts in three four-round cups.
-Rain takes a slice off every surface's grip and prints the poster over a grey wash; in a cup, rounds 2 and 4
-are wet. Twelve cars in four classes, from the needle-nosed record car that hates corners to the baker's van
+a kettle), on seven surfaces from tarmac and brick to pier boards, packed sand and gravel, each with its own
+grip, and every one raced both ways: 24 layouts in three four-round cups. Rain takes a slice off every
+surface's grip and prints the poster over a grey wash; a sun shower brings it in on lap 2, under the sun, and
+every driver re-plans where to brake. Twenty feats are checked when the flag falls. Twelve cars in four classes, from the needle-nosed record car that hates corners to the baker's van
 that shrugs off a scrape, each told apart by its silhouette.
 
 ## Drive

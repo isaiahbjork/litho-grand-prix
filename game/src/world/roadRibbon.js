@@ -1,5 +1,6 @@
 // The road itself: a dark ribbon along the centre line with cream edge lines and centre dashes.
 import { INK, trackInks } from '../poster/inks.js';
+import { surfaceInk } from '../drive/surfaceGrip.js';
 import { createInkBatch, flatInkMesh } from './inkBatch.js';
 import { layStrip } from './trackRibbon.js';
 
@@ -11,9 +12,10 @@ const DASH_EVERY = 7; // samples per dash + gap
 
 export function buildRoadRibbon(track) {
   const inks = trackInks(track);
+  const roadInk = surfaceInk(track) || inks.road; // planks, brick, gravel and sand print in their own ink
   const batch = createInkBatch();
   const hw = track.halfWidth;
-  for (let i = 0; i < track.count; i++) layStrip(batch, track, i, -hw, hw, ROAD_Y, ROAD_Y, inks.road);
+  for (let i = 0; i < track.count; i++) layStrip(batch, track, i, -hw, hw, ROAD_Y, ROAD_Y, roadInk);
   for (let i = 0; i < track.count; i++) {
     layStrip(batch, track, i, hw - 0.5 - EDGE_LINE, hw - 0.5, PAINT_Y, PAINT_Y, INK.cream);
     layStrip(batch, track, i, -hw + 0.5, -hw + 0.5 + EDGE_LINE, PAINT_Y, PAINT_Y, INK.cream);

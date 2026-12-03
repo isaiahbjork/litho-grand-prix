@@ -5,7 +5,7 @@ export default {
   shape: 'a mitten',
   place: 'the woollen mills',
   landmark: 'waterTower',
-  surface: 'cobble',
+  surface: 'brick',
   ink: 'alpine',
   laps: 3,
   width: 13,
