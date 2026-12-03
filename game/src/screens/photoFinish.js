@@ -3,6 +3,8 @@ import { el, put } from '../hud/typeset.js';
 import { silhouetteSvg } from '../hud/carSilhouettes.js';
 import { clockText, lapTimeText } from '../hud/raceNumbers.js';
 import { openPosterSheet, sheetFoot } from './posterSheet.js';
+import { featsFor, FEATS } from '../race/raceFeats.js';
+import { classify } from '../race/photoFinish.js';
 import { cupPointsFor } from './cupTable.js';
 
 function cell(text, className = '') {
@@ -60,8 +62,9 @@ export function showResults(root, { race, onNext } = {}) {
       cell('+' + Math.round(car.banked || 0) + ' KM/H', 'is-num'), cell(points ? '+' + points : '–', 'is-num finish-cell--cup')));
   });
 
-  const mine = 'You: P' + me.place + ' of ' + order.length + ', ' + cupPointsFor(me.place) + ' cup points, race time '
-    + clockText(me.finished ? me.finishTime : race.time) + '.';
+  const feats = featsFor(me, race, classify(race));
+  const mine = 'You: P' + me.place + ' of ' + order.length + ', ' + cupPointsFor(me.place) + ' pts · FEATS ' + feats.length + '/' + FEATS.length
+    + (feats.length ? ': ' + feats.slice(0, 4).map((f) => f.name).join(', ') : '') + '.';
   const foot = sheetFoot(mine, 'ENTER: NEXT ROUND', next);
   put(page.sheet, head, table, foot.foot);
   return { close: page.close };

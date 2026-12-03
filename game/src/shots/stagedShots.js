@@ -87,7 +87,9 @@ const SHOTS = {
     game.specId = q.get('car') || 'cigar';
     const race = game.startRace(q.get('track') || 'crescent-bay', { seed: +(q.get('seed') || 2), playerGrid: +(q.get('grid') || 7), weather: q.get('weather') || 'dry' });
     let guard = 0;
-    while (race.time < -0.1 && guard++ < 6000 || race.phase === 'grid') kit.stepRace(race, STEP, { steer: 0, throttle: 0, brake: 0 });
+    const still = { steer: 0, throttle: 0, brake: 0 };
+    while (race.lights < 5 && guard++ < 8000) kit.stepRace(race, STEP, still); // all five lamps lit
+    while (race.time < -0.1 && guard++ < 8000) kit.stepRace(race, STEP, still); // a tenth before they go out
     race.player.autopilot = true;
     runOn(game, +(q.get('run') || 1.3), { steer: 0, throttle: 1, brake: 0, handbrake: false }, kit.stepRace);
     hold(game);

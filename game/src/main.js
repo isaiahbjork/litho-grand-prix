@@ -62,9 +62,9 @@ function startRace(trackId, options = {}) {
   return game.race;
 }
 
-// the Litho Cup alternates: rounds 1 and 3 dry, rounds 2 and 4 in the rain
+// the Litho Cup's weather: round 1 dry, round 2 wet, round 3 dry, round 4 a sun shower from lap 2
 function cupWeather(round) {
-  return round % 2 === 1 ? 'rain' : 'dry';
+  return ['dry', 'rain', 'dry', 'showers'][round % 4];
 }
 
 // the cup the picked circuit belongs to, from that circuit on, all raced the way it was picked
@@ -117,7 +117,7 @@ function handleTaps() {
   for (const code of keys.takeTaps()) {
     if (!game.race || game.screen) continue;
     if (code === 'KeyP' || code === 'Escape') game.paused = !game.paused;
-    if (code === 'KeyR') startRace(game.trackId, { seed: 1 + game.round, weather: game.race.weather });
+    if (code === 'KeyR') startRace(game.trackId, { seed: 1 + game.round, weather: game.race.weatherPlan });
     if (code === 'KeyM') audio.mute('toggle');
   }
 }

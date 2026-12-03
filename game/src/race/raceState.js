@@ -13,6 +13,7 @@ import { racingLine, speedEnvelope } from '../rivals/racingLine.js';
 import { driveRival } from '../rivals/rivalDriver.js';
 import { RIVALS } from '../rivals/rivalRoster.js';
 import { LIVERIES } from '../poster/inks.js';
+import { planWeather, stepShowers } from './sunShowers.js';
 
 export function seededRandom(seed) {
   let a = seed >>> 0;
@@ -49,6 +50,7 @@ function makeCar(id, spec, who, isPlayer, slot, track, mean, livery) {
     tyre: 1, tow: 0, towFrom: null, paceTop: 1, launchBoost: 1, launchClock: 0,
     corner: null, nextCorner: null, toCorner: 0, watch: null, cornersGraded: 0, cornersEarly: 0,
     bestLap: 0, lastLap: 0, lapStartedAt: 0, line: null, envelope: null, blocker: null, blockerGap: Infinity,
+    gridSlot: id + 1, towTime: 0, driftTime: 0,
   };
 }
 
@@ -63,8 +65,9 @@ export function createRace(track, options = {}) {
   const race = {
     track, laps: options.laps ?? track.laps ?? 3, phase: 'grid', lights: 0, time: 0, clock: 0,
     cars: [], player: null, order: [], finishers: [], packSpread: 0, bunch: 1,
-    weather: options.weather || 'dry', events: [], launch: null, rng, over: false, overClock: 0,
+    weather: 'dry', events: [], launch: null, rng, over: false, overClock: 0,
   };
+  planWeather(race, options.weather);
   const line = racingLine(track);
   let rivalAt = 0;
   for (let k = 0; k <= others.length; k++) {
@@ -116,10 +119,13 @@ export function stepRace(race, dt, playerInput = idle) {
     scrapeWalls(car, race, dt);
     watchCorners(car, race);
     if (car.rubbing > 0) car.rubbing -= dt;
+    if (car.tow > 0.3) car.towTime += dt;
+    if (car.drifting) car.driftTime += dt;
   }
   separateCars(race);
   updateTows(race, dt);
   updateStandings(race);
+  stepShowers(race);
   if (race.player.finished && race.phase === 'racing') race.phase = 'finished';
   if (race.phase === 'finished') race.overClock += dt;
 }

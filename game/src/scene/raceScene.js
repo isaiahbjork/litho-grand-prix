@@ -25,7 +25,7 @@ export function createRaceScene(canvas, race) {
   scene.add(world.group);
   const chase = createChaseCamera(camera);
   const feel = createRaceFeel(scene, race.track);
-  const rain = wet ? createRainStreaks(scene, race.cars.length) : null;
+  let rain = wet ? createRainStreaks(scene, race.cars.length) : null; // a sun shower starts it later, mid-race
   const bodies = race.cars.map((car) => {
     const body = buildCarModel(car.spec, { livery: car.livery, isPlayer: car.isPlayer });
     scene.add(body);
@@ -62,6 +62,7 @@ export function createRaceScene(canvas, race) {
     chase.update(race.player, dt, race); // the camera first: the sunburst sky follows it
     world.update(race, dt, camera);
     feel.update(race, dt, camera, chase);
+    if (!rain && race.weather === 'rain') rain = createRainStreaks(scene, race.cars.length);
     if (rain) rain.update(race, dt, camera);
     if (draw) gl.render(scene, camera);
   }

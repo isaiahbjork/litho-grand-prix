@@ -3,6 +3,7 @@ import { el } from './typeset.js';
 import { allTracks } from '../tracks/trackBook.js';
 import { CAR_SPECS } from '../cars/carBook.js';
 import { CUPS } from '../race/cupPoints.js';
+import { FEATS } from '../race/raceFeats.js';
 
 export function gameScale() {
   const tracks = allTracks();
@@ -16,12 +17,14 @@ export function gameScale() {
 export function createScaleImprint(root) {
   const n = gameScale();
   const text = [
-    `${n.tracks} CIRCUITS × BOTH WAYS = ${n.layouts} LAYOUTS`,
-    `${n.cars} CARS IN ${n.classes} CLASSES`,
+    `${n.tracks} CIRCUITS, BOTH WAYS: ${n.layouts} LAYOUTS`,
+    `${n.cars} CARS`,
+    `${n.classes} CLASSES`,
     `${n.corners} NAMED CORNERS`,
     `${n.surfaces} SURFACES`,
-    'DRY OR RAIN',
+    '3 WEATHERS',
     `${n.cups} CUPS`,
+    `${FEATS.length} FEATS`,
   ].join(' · ');
   const strip = root.appendChild(el('div', 'scale-imprint', text));
   return { update() {}, el: strip };

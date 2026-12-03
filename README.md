@@ -15,14 +15,16 @@ them within a couple of seconds for the whole race, and the last crossing of the
 thousandth.
 
 Twelve circuits, each shaped like a thing you can name from the map (a crescent, a keyhole, a fish, a boot,
-a kettle), on tarmac, cobbles and dirt. Twelve cars in four classes, from the needle-nosed record car that
-hates corners to the baker's van that shrugs off a scrape.
+a kettle), on tarmac, cobbles and dirt, every one raced both ways: 24 layouts in three four-round cups.
+Rain takes a slice off every surface's grip and prints the poster over a grey wash; in a cup, rounds 2 and 4
+are wet. Twelve cars in four classes, from the needle-nosed record car that hates corners to the baker's van
+that shrugs off a scrape, each told apart by its silhouette.
 
 ## Drive
 
 Arrows or WASD steer, accelerate and brake. Space is the handbrake: it throws the tail out, which will save
 a corner you braked too late for and costs speed and tyres. R restarts, P pauses, M mutes. Menus take the
-mouse or the arrow keys and Enter.
+mouse or the arrow keys and Enter; in the atlas, R picks a circuit's reverse layout.
 
 ## Run it
 
@@ -30,7 +32,8 @@ mouse or the arrow keys and Enter.
 node serve.ts   # then open http://localhost:8080
 ```
 
-`?shot=cover`, `start`, `garage`, `atlas` and `finish` are the photo mode the screenshots were taken with.
+`?shot=cover`, `start`, `launch`, `drift`, `garage`, `atlas` and `finish` (with `&track=`, `&weather=rain`) are the
+photo mode the screenshots were taken with: each sets up a moment, lets the game's own code run it, and holds the frame.
 
 ---
 

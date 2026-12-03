@@ -63,7 +63,7 @@ export function createRainStreaks(scene, carCount) {
       for (let k = 0; k < SPRAY_PER_CAR; k++) {
         const back = 2.0 + k * 1.1;
         const wob = Math.sin(clock * 9 + k * 1.7 + c) * 0.25;
-        const s = fast * (0.5 + k * 0.28) * (car.isPlayer ? 0.55 : 1);
+        const s = fast * (0.45 + k * 0.22) * (car.isPlayer ? 0.25 : 0.8); // the player's own spray stays small: the chase camera sits in it
         m.compose(v.set(car.x - fx * back + fz * wob, 0.35 + k * 0.12, car.z - fz * back - fx * wob), q.identity(), size.set(s * 1.6, s * 0.7, s * 1.3));
         spray.setMatrixAt(c * SPRAY_PER_CAR + k, m);
       }
